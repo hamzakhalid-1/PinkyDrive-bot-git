@@ -1,0 +1,58 @@
+
+
+### Pink Riders: Pitch Deck Structure
+
+**Slide 1: Title Slide**
+
+* **Title:** Pink Riders
+* **Subtitle:** Safe Commutes, Empowered Women.
+* **Presenters:** (BSSE) & Mobeen (BBA)
+* **Tagline:** Pakistan's first AI-driven, zero-capital, female-only carpooling network.
+
+**Slide 2: The Problem**
+
+* **The Reality:** Studies show that up to 90% of women in major cities have faced harassment while commuting on public transport.
+* **The Impact:** This lack of safe transit severely restricts female mobility, preventing many women from pursuing higher education and participating in the workforce (female labor force participation is only around 24.26%).
+* **The Gap:** Mainstream ride-hailing apps do not guarantee female drivers, and existing public transport options lack adequate safety measures.
+
+**Slide 3: The Solution - Pink Riders**
+
+* **What it is:** A hyper-local, female-only ride-sharing and carpooling service.
+* **How it works:** Female drivers give rides exclusively to female passengers, creating a 100% secure and comfortable environment.
+* **The Innovation:** We use an AI-powered WhatsApp bot for instant ride-matching and automated identity verification, removing the need to build a complex, expensive mobile app from scratch.
+
+**Slide 4: Target Market & Launch Strategy**
+
+* **Initial Target:** The female student population at the University of Peshawar.
+* **Market Potential:** With thousands of female students enrolled across Peshawar's colleges and universities, the demand for safe daily commutes is immense.
+* **Expansion:** Once the university route is perfected, we will expand to working women and other educational institutions across Khyber Pakhtunkhwa.
+
+**Slide 5: The Technology (Zero-Capital MVP)**
+
+* **Platform:** WhatsApp Business API (where our users already spend their time).
+* **AI Integration:** Google Gemini API handles Natural Language Processing (understanding Urdu/Pashto/English voice and text requests) and Computer Vision (scanning University IDs/CNICs to verify gender).
+* **Infrastructure:** Hosted on free-tier cloud credits (GitHub Student Developer Pack).
+
+**Slide 6: Business Model**
+
+* **Revenue Stream 1:** A small, flat commission fee taken from each successfully matched ride.
+* **Revenue Stream 2:** A low-cost monthly subscription (e.g., Rs. 500) for regular riders to access the verified network.
+* **Cost Advantage:** By using AI automation instead of a human dispatch team and leveraging free cloud credits, our operational costs remain close to zero.
+
+**Slide 7: Competitive Advantage**
+
+* **Mainstream Apps (InDrive, Careem):** Broad networks, but cannot guarantee female drivers, leaving safety concerns unaddressed.
+* **Pink Riders:** 100% female-exclusive. Our AI ID verification ensures that no fake profiles or male riders can enter the ecosystem, providing unmatched peace of mind.
+
+**Slide 8: The Team**
+
+* **, Technical Lead (BSSE):** AI Prompt Engineering, Backend Automation, System Architecture.
+* **Mobeen, Business Lead (BBA):** Operations, Market Strategy, Financial Modeling, and User Acquisition.
+* *Note: Highlight that your combined technical and business background makes you the perfect founding team.*
+
+**Slide 9: The Ask (For NIC Peshawar / FYP Panel)**
+
+* **For the University:** Approval of this Final Year Project as a viable, socially impactful software solution.
+* **For Incubators:** We are seeking incubation space, legal mentorship, and guidance to formally register our startup. This will prepare us to pitch for non-equity grants from the Ignite Pakistan Startup Fund.
+
+

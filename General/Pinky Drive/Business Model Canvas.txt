@@ -1,0 +1,17 @@
+Business Model Canvas (BMC)
+
+Purpose: A one-page visual plan required by startup incubators to understand how your business creates and captures value.
+Component	Details
+Value Proposition	Safe, harassment-free travel for women. Income generation for female car/bike owners,.
+Customer Segments	
+
+Female university students, working women, and female vehicle owners,
+Channels	University notice boards, WhatsApp university groups, Student Societies.
+Customer Relationships	Trust-based community, automated WhatsApp support, strict safety protocols.
+Key Activities	AI model prompt tuning, platform maintenance, user verification, marketing.
+Key Resources	API Credits (lama-3.1-8b-instant), WhatsApp Business Account, Cloud service, Founding Team.
+Key Partners	University Administration, incubators (for incubation).
+Cost Structure	API usage costs (post-free tier), WhatsApp conversation fees, marketing flyers, cloud hosting [we want our project will be zero-cost which will be a uniqueness of us.
+Revenue Streams	Subscription model (e.g., Rs. 500/month for access) or a 10% commission fee per successful ride match or small amount per seat.
+
+

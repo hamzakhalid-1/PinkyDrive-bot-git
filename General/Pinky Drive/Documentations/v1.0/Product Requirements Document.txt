@@ -1,0 +1,21 @@
+Product Requirements Document (PRD)
+
+Purpose: Outlines the vision, goals, and features for business stakeholders and investors.
+
+    Product Name: Pinky Drive
+
+    Vision: To empower women in Khyber Pakhtunkhwa by providing a secure, harassment-free, and affordable commuting platform exclusively for females.
+
+    Target Audience: Female university students (initially at the University of Peshawar and nearest institutes) looking for safe transport, and female vehicle owners seeking flexible income.
+
+    Core Problem: 90% of women face harassment on public transport, heavily restricting female mobility and economic participation.
+
+    Key Features (MVP):
+
+        WhatsApp-based conversational interface (no app download required).
+
+        AI-powered route matching using Natural Language Processing.
+
+        Automated AI identity and gender verification via Student ID and CNIC uploads.
+
+    Out of Scope for MVP: Native iOS/Android application development, integrated digital wallets, and city-wide public deployment.

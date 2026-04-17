@@ -1,0 +1,21 @@
+Software Design Document (SDD)
+
+Purpose: Defines the high-level architecture and database schema of the system.
+
+    Architecture Type: Low-code, microservices-based architecture integrated via API gateways,.
+
+    System Components:
+
+        Frontend: WhatsApp Business API (acts as the user interface).
+
+        Middleware/Logic: Make.com or n8n (handles webhook routing and logic).
+
+        AI Processing: Google Gemini API (handles Natural Language Processing for intent extraction and Computer Vision for ID verification).
+
+        Database: MongoDB Atlas (Cloud database).
+
+    Database Schema (High-Level):
+
+        Users_Table: user_id | name | type (driver/rider) | phone | verification_status.
+
+        Rides_Table: ride_id | name | rider_id | driver_id | pickup_loc | dropoff_loc | status.

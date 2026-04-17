@@ -1,0 +1,37 @@
+[23/03/2026, 2:24:20 PM] ~Pinky Drive: ‎Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to, or share them.
+[23/03/2026, 2:24:20 PM] ~Pinky Drive: ‎‎‎~Pinky Drive uses a default timer for disappearing messages in new chats. ‎New messages will disappear from this chat ‎90 days after they're sent, except when kept. ‎Tap to set your own default timer.
+[23/03/2026, 2:24:23 PM] Qurashi Gems minerals: Sala
+[23/03/2026, 2:24:26 PM] ~Pinky Drive: Assalamu Alaikum! Welcome to Pinky-Drive, a safe and reliable carpooling service for female students in Peshawar University Corridor. How can I assist you today?
+[23/03/2026, 2:24:41 PM] Qurashi Gems minerals: Ride chahiye
+[23/03/2026, 2:24:43 PM] ~Pinky Drive: Can you please tell me your name, origin (University/College), and destination (University/College)?
+[23/03/2026, 2:25:05 PM] Qurashi Gems minerals: UoP se Saddar 2:40pm
+[23/03/2026, 2:25:06 PM] ~Pinky Drive: Great! Would you like to book a seat? Please tell me how many seats you need.
+[23/03/2026, 2:25:15 PM] Qurashi Gems minerals: 2
+[23/03/2026, 2:25:17 PM] ~Pinky Drive: Your ride is booked! Please confirm your booking details. Name: null, Origin: UoP, Destination: Saddar, Time: 2:40pm, Seats: 2. Price: 300 PKR. First-time users, please send a photo of your University Student Card.
+‎[23/03/2026, 2:25:40 PM] Qurashi Gems minerals: ‎image omitted
+[23/03/2026, 2:25:44 PM] ~Pinky Drive: Thank you for uploading! 🌸 Our team has received your document and will manually verify it shortly.
+[23/03/2026, 2:26:05 PM] Qurashi Gems minerals: Make the ride at 3:00pm
+[23/03/2026, 2:26:07 PM] ~Pinky Drive: Ride time updated to 3:00pm. Please confirm your booking details: Name: null, Origin: UoP, Destination: Saddar, Time: 3:00pm, Seats: 2. Price: 300 PKR.
+[23/03/2026, 2:26:56 PM] Qurashi Gems minerals: Add one more seat
+[23/03/2026, 2:26:58 PM] ~Pinky Drive: Your updated booking is confirmed! Price: 450 PKR. First-time users, please send a photo of your University Student Card.
+[23/03/2026, 2:27:46 PM] Qurashi Gems minerals: Tell me what is actual price for ride
+[23/03/2026, 2:27:47 PM] ~Pinky Drive: The actual price for a 3-seat ride is 450 PKR (150 PKR per seat).
+[23/03/2026, 2:28:03 PM] Qurashi Gems minerals: What is my name
+[23/03/2026, 2:28:05 PM] ~Pinky Drive: Please share your name so I can assist you better.
+[23/03/2026, 2:28:16 PM] Qurashi Gems minerals: My name is jorg
+[23/03/2026, 2:28:22 PM] ~Pinky Drive: Hello Jorg! I've updated your booking details. Please confirm your origin location?
+[23/03/2026, 2:28:48 PM] Qurashi Gems minerals: Give me details of my ride
+[23/03/2026, 2:28:50 PM] ~Pinky Drive: Please share your origin location, Jorg. We'll take care of the rest!
+[23/03/2026, 2:29:02 PM] Qurashi Gems minerals: I told you before
+[23/03/2026, 2:29:04 PM] ~Pinky Drive: Your ride is booked from UoP to Saddar at 3:00pm with 3 seats. Price: 450 PKR.
+[23/03/2026, 2:29:51 PM] Qurashi Gems minerals: I want the price should be 350pkr
+[23/03/2026, 2:29:52 PM] ~Pinky Drive: I'm afraid the price for a 3-seat ride is 450 PKR, not 350 PKR. Would you like to proceed with the original booking?
+[23/03/2026, 2:30:05 PM] Qurashi Gems minerals: Whats
+[23/03/2026, 2:30:05 PM] ~Pinky Drive: Please confirm your origin location, Jorg.
+[23/03/2026, 2:30:25 PM] Qurashi Gems minerals: Whats
+[23/03/2026, 2:30:29 PM] ~Pinky Drive: I didn't quite catch that. Could you please rephrase or ask a question?
+[23/03/2026, 2:30:38 PM] Qurashi Gems minerals: What you say
+[23/03/2026, 2:30:41 PM] ~Pinky Drive: I'm here to help. Could you please ask a question or provide more information?
+[23/03/2026, 2:31:00 PM] Qurashi Gems minerals: Give me details of my schedule ride
+[23/03/2026, 2:31:01 PM] ~Pinky Drive: Please share your origin location (e.g. University of Peshawar, Islamia College Peshawar) and destination (e.g. University of Engineering & Technology Peshawar, Khyber Medical College) so I can assist you with your ride.
+[23/03/2026, 2:31:17 PM] Qurashi Gems minerals: ‎Voice call, ‎No answer

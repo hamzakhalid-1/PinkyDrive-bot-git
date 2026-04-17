@@ -1,0 +1,11 @@
+Additional Required Documents for Startup Formalization
+
+When you move past the university project phase and apply for formal funding (like the Ignite Pakistan Startup Fund or NIC Peshawar), you will also need:
+
+    Memorandum of Association (MOA) & Articles of Association (AOA): Required for registering your company with the Securities and Exchange Commission of Pakistan (SECP). The MOA outlines your company's objectives, while the AOA details internal rules,.
+
+    FBR Tax Registration (NTN): You must be an active tax filer with the Federal Board of Revenue (FBR) to be eligible for government startup grants, [].
+
+    Financial Projection Model: A spreadsheet forecasting your costs, user growth, and projected revenue for the next 3 years.
+
+    Pitch Deck: A 10-15 slide presentation summarizing your PRD and BMC for investors.

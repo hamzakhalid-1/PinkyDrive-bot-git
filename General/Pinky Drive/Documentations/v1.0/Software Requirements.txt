@@ -1,0 +1,19 @@
+Software Requirements Specification (SRS)
+
+Purpose: The detailed technical companion to the PRD, defining exactly what the system must do for developers and evaluators.
+
+    Functional Requirements:
+
+        User Registration: Riders and drivers must be able to register by messaging the WhatsApp bot and uploading their identification.
+
+        Automated Verification: The system shall use computer vision to scan uploaded IDs, verify the "Female" gender marker, and approve or reject the user automatically otherwise initially add human agent for final verification.
+
+        Ride Booking & Matching: Riders shall be able to input a destination manually via text(initially). The system must assign the nearest or most compatible available driver based on the route.
+
+    Non-Functional Requirements:
+
+        Security & Privacy: The system must strictly reject male IDs or fake images. User data and phone numbers must be masked or securely stored.
+
+        Usability: The AI must understand queries in Roman Urdu, Urdu, Pashto, and English to ensure accessibility.
+
+        Latency: The system should process a ride request and notify matched drivers within 10 seconds.
