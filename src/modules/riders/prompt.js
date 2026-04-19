@@ -51,7 +51,6 @@ Example cancellation:
 Example escalation:
 {"intent":"escalate","name":null,"origin":null,"destination":null,"time":null,"seats":null,"reply":"I'm connecting you with our team for personalized help. Please wait."}`;
 }
-}
 
 function buildIdentityReviewPrompt() {
     return `You are reviewing a ride-safety identity document for a women-only transport service.
