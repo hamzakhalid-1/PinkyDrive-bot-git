@@ -8,6 +8,7 @@ const { createAiService } = require('./services/ai/createAiService');
 const { createSheetsService } = require('./services/sheets/sheetsService');
 const { createRiderStateRepository } = require('./services/state/riderStateRepository');
 const { createVerificationRequestRepository } = require('./services/verification/verificationRequestRepository');
+const { logger } = require('./utils/logger');
 
 function createApp({ env }) {
     const client = createWhatsAppClient({ env });
@@ -31,26 +32,26 @@ function createApp({ env }) {
 
     client.on('qr', qr => {
         qrcode.generate(qr, { small: true });
-        console.log('\nSCAN THIS QR CODE WITH YOUR PINKY-DRIVE TEST PHONE.');
+        logger.info('WhatsApp-Auth', 'QR Code Generated - Scan with test phone');
     });
 
     client.on('ready', () => {
-        console.log(`\nPinky-Drive Bot is online. AI provider: ${aiService.providerName}.`);
+        logger.info('WhatsApp-Bot', `Pinky-Drive Bot is online. AI provider: ${aiService.providerName}`);
         ridersModule.processRecentUnreadMessages({
             enqueueMessage: messageQueue.enqueue
         }).catch(error => {
-            console.error('[Startup Catch-up Error]:', error);
+            logger.error('Startup', 'Error processing recent unread messages', error);
         });
     });
 
     client.on('message', messageQueue.enqueue);
 
     client.on('auth_failure', message => {
-        console.error('[Auth Failure]:', message);
+        logger.error('WhatsApp-Auth', 'Authentication failure', { message });
     });
 
     client.on('disconnected', reason => {
-        console.error('[WhatsApp Disconnected]:', reason);
+        logger.error('WhatsApp-Connection', 'WhatsApp disconnected', { reason });
     });
 
     registerProcessHandlers();
@@ -58,22 +59,22 @@ function createApp({ env }) {
     async function initializeClient() {
         try {
             initAttempts += 1;
-            console.log(`[Startup] Initializing WhatsApp client (attempt ${initAttempts})`);
+            logger.info('Startup', `Initializing WhatsApp client (attempt ${initAttempts}/${MAX_INIT_RETRIES})`);
             await client.initialize();
         } catch (error) {
-            console.error('[Startup Error] client.initialize failed:', error);
+            logger.error('Startup', 'client.initialize failed', error);
 
             if (initAttempts < MAX_INIT_RETRIES) {
-                console.log(`[Startup] Retrying in ${INIT_RETRY_DELAY_MS / 1000}s...`);
+                logger.warn('Startup', `Retrying in ${INIT_RETRY_DELAY_MS / 1000}s...`);
                 setTimeout(() => {
                     initializeClient().catch(retryError => {
-                        console.error('[Startup Retry Error]:', retryError);
+                        logger.error('Startup', 'Retry failed', retryError);
                     });
                 }, INIT_RETRY_DELAY_MS);
                 return;
             }
 
-            console.error('[Startup] Max initialize retries reached. Waiting for PM2 restart policy.');
+            logger.error('Startup', 'Max initialize retries reached. Waiting for PM2 restart policy.');
         }
     }
 

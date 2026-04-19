@@ -32,6 +32,7 @@ function createRidersModule({
     const processedMessageIds = new Set();
     const processedVerifications = new Set();
     const hydratedUsers = new Set();
+    const conversationStarted = new Set(); // Track if user has been greeted
 
     function rememberSessionMessage(userPhone, role, content) {
         const session = userSessions.get(userPhone) || [];
@@ -349,9 +350,13 @@ function createRidersModule({
         rememberSessionMessage(userPhone, 'user', message.body);
 
         try {
+            const isFirstMessage = !conversationStarted.has(userPhone);
+            const cachedState = getCachedRiderState(userPhone);
+            const conversationStage = cachedState?.stage || 'idle';
+
             const parsedData = await aiService.generateJson({
                 messages: getSession(userPhone),
-                systemPrompt: buildRiderSystemPrompt(),
+                systemPrompt: buildRiderSystemPrompt({ isFirstMessage, conversationStage }),
                 temperature: 0.1
             });
             const safeData = normalizeAndValidateModelOutput(parsedData);
@@ -361,6 +366,11 @@ function createRidersModule({
 
             rememberSessionMessage(userPhone, 'assistant', safeData.reply);
             await reply(message, safeData.reply);
+
+            // Mark conversation as started after first message
+            if (isFirstMessage) {
+                conversationStarted.add(userPhone);
+            }
 
             const snapshot = buildStateSnapshot(userPhone, cleanNumber, mergedData);
             setCachedRiderState(userPhone, snapshot);
