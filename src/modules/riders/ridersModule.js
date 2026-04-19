@@ -19,8 +19,16 @@ const {
     normalizeAndValidateModelOutput
 } = require('./validators');
 
-function createRidersModule({ adminNumbers, aiService, client, riderStateRepository, sheetsService }) {
+function createRidersModule({
+    adminNumbers,
+    aiService,
+    client,
+    riderStateRepository,
+    sheetsService,
+    verificationRequestRepository
+}) {
     const userSessions = new Map();
+    const riderStateCache = new Map();
     const processedMessageIds = new Set();
     const processedVerifications = new Set();
     const hydratedUsers = new Set();
@@ -39,6 +47,19 @@ function createRidersModule({ adminNumbers, aiService, client, riderStateReposit
 
     function getSession(userPhone) {
         return userSessions.get(userPhone) || [];
+    }
+
+    function getCachedRiderState(userPhone) {
+        return riderStateCache.get(userPhone) || null;
+    }
+
+    function setCachedRiderState(userPhone, state) {
+        if (!state || typeof state !== 'object') {
+            return null;
+        }
+
+        riderStateCache.set(userPhone, state);
+        return state;
     }
 
     function setSession(userPhone, session) {
@@ -101,6 +122,7 @@ function createRidersModule({ adminNumbers, aiService, client, riderStateReposit
         return [
             `Doc: ${identityReview.documentType || 'unknown'}`,
             `Gender: ${identityReview.likelyGender || 'unknown'}`,
+            `Confidence: ${identityReview.confidence ?? 'unknown'}`,
             `Action: ${identityReview.recommendedAction || 'manual_review'}`,
             `Summary: ${identityReview.summary || 'No summary returned.'}`
         ].join(' | ');
@@ -118,10 +140,24 @@ function createRidersModule({ adminNumbers, aiService, client, riderStateReposit
                 prompt: buildIdentityReviewPrompt()
             });
 
-            return formatIdentityReview(review);
+            return {
+                review,
+                reviewSummary: formatIdentityReview(review)
+            };
         } catch (error) {
             console.error('[ID Review Error]:', error);
-            return 'Gemini pre-check unavailable.';
+            return {
+                review: {
+                    confidence: '',
+                    documentType: media?.mimetype || 'unknown',
+                    likelyGender: 'unknown',
+                    recommendedAction: 'manual_review',
+                    reviewStatus: 'manual_review',
+                    summary: 'Gemini pre-check unavailable.',
+                    suspiciousSignals: ['gemini_unavailable']
+                },
+                reviewSummary: 'Gemini pre-check unavailable.'
+            };
         }
     }
 
@@ -161,6 +197,15 @@ function createRidersModule({ adminNumbers, aiService, client, riderStateReposit
                 : 'Sorry sister, we could not verify your identity. For safety reasons, your ride request has been cancelled.';
 
         await client.sendMessage(`${targetNumber}@c.us`, passengerMessage);
+
+        if (verificationRequestRepository) {
+            await verificationRequestRepository.resolveLatestForPhone({
+                action,
+                adminPhone: message.from,
+                userPhone: `${targetNumber}@c.us`
+            });
+        }
+
         processedVerifications.add(targetNumber);
         await reply(
             message,
@@ -193,7 +238,17 @@ function createRidersModule({ adminNumbers, aiService, client, riderStateReposit
                 throw new Error('Media download returned no content.');
             }
 
-            const reviewSummary = await reviewIdentityImage(media);
+            const { review, reviewSummary } = await reviewIdentityImage(media);
+
+            if (verificationRequestRepository) {
+                await verificationRequestRepository.saveFromReview({
+                    media,
+                    review,
+                    reviewSummary,
+                    userPhone: message.from
+                });
+            }
+
             await forwardIdentityImage(cleanNumber, media, reviewSummary);
             console.log(`[Media Forwarded] Sent to admins for ${cleanNumber}`);
         } catch (error) {
@@ -218,6 +273,46 @@ function createRidersModule({ adminNumbers, aiService, client, riderStateReposit
         };
     }
 
+    function isHardStopReply(replyText) {
+        const normalizedReply = String(replyText || '').toLowerCase();
+
+        return (
+            normalizedReply.includes('strictly for ladies only') ||
+            normalizedReply.includes('operate only in the peshawar university corridor') ||
+            normalizedReply.includes('cannot proceed with this request')
+        );
+    }
+
+    function mergeWithPreviousBookingState(userPhone, safeData) {
+        const previousState = getCachedRiderState(userPhone);
+
+        if (!previousState) {
+            return safeData;
+        }
+
+        const previousBookingInProgress =
+            previousState.intent === 'booking' && previousState.stage === 'booking_in_progress';
+
+        const shouldCarryForwardBooking =
+            previousBookingInProgress &&
+            !['booking', 'cancel', 'escalate'].includes(safeData.intent) &&
+            !isHardStopReply(safeData.reply);
+
+        const effectiveIntent = shouldCarryForwardBooking ? 'booking' : safeData.intent;
+
+        const mergedData = {
+            ...safeData,
+            destination: safeData.destination || previousState.destination || null,
+            intent: effectiveIntent,
+            name: safeData.name || previousState.name || null,
+            origin: safeData.origin || previousState.origin || null,
+            seats: safeData.seats || previousState.seats || null,
+            time: safeData.time || previousState.time || null
+        };
+
+        return mergedData;
+    }
+
     async function hydrateUserState(userPhone) {
         if (!riderStateRepository || hydratedUsers.has(userPhone)) {
             return null;
@@ -230,6 +325,10 @@ function createRidersModule({ adminNumbers, aiService, client, riderStateReposit
             if (hydratedState?.session?.length) {
                 setSession(userPhone, hydratedState.session);
                 console.log(`[State Restore] Restored rider session for ${userPhone}`);
+            }
+
+            if (hydratedState) {
+                setCachedRiderState(userPhone, hydratedState);
             }
 
             hydratedUsers.add(userPhone);
@@ -256,28 +355,29 @@ function createRidersModule({ adminNumbers, aiService, client, riderStateReposit
                 temperature: 0.1
             });
             const safeData = normalizeAndValidateModelOutput(parsedData);
+            const mergedData = mergeWithPreviousBookingState(userPhone, safeData);
 
-            console.log('[AI Logic]:', safeData);
+            console.log('[AI Logic]:', mergedData);
 
             rememberSessionMessage(userPhone, 'assistant', safeData.reply);
             await reply(message, safeData.reply);
 
+            const snapshot = buildStateSnapshot(userPhone, cleanNumber, mergedData);
+            setCachedRiderState(userPhone, snapshot);
+
             if (riderStateRepository) {
-                await riderStateRepository.saveSnapshot(
-                    userPhone,
-                    buildStateSnapshot(userPhone, cleanNumber, safeData)
-                );
+                await riderStateRepository.saveSnapshot(userPhone, snapshot);
             }
 
-            if (isCompletedBooking(safeData) || isCancellation(safeData)) {
+            if (isCompletedBooking(mergedData) || isCancellation(mergedData)) {
                 await sheetsService.saveRideEvent({
-                    ...safeData,
+                    ...mergedData,
                     phone: `="${cleanNumber}"`
                 });
-                console.log(`Completed ${safeData.intent.toUpperCase()} pushed to Sheets for ${cleanNumber}.`);
+                console.log(`Completed ${mergedData.intent.toUpperCase()} pushed to Sheets for ${cleanNumber}.`);
             }
 
-            if (safeData.intent === 'escalate') {
+            if (mergedData.intent === 'escalate') {
                 await alertAdmins(cleanNumber);
             }
         } catch (error) {

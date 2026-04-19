@@ -4,33 +4,47 @@ function createSheetsService({ env }) {
             return options.parseJson ? null : false;
         }
 
-        const response = await fetch(env.googleSheetUrl, {
-            body: JSON.stringify(payload),
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            method: 'POST'
-        });
+        const maxRetries = 3;
+        let delay = 1000;
 
-        if (!response.ok) {
-            throw new Error(`Google Sheets webhook returned ${response.status}.`);
-        }
+        for (let i = 0; i < maxRetries; i++) {
+            try {
+                const response = await fetch(env.googleSheetUrl, {
+                    body: JSON.stringify(payload),
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    method: 'POST'
+                });
 
-        const responseText = await response.text();
+                if (!response.ok) {
+                    throw new Error(`Google Sheets webhook returned ${response.status}.`);
+                }
 
-        if (!options.parseJson) {
-            return responseText || true;
-        }
+                const responseText = await response.text();
 
-        if (!responseText.trim()) {
-            return null;
-        }
+                if (!options.parseJson) {
+                    return responseText || true;
+                }
 
-        try {
-            return JSON.parse(responseText);
-        } catch (error) {
-            console.error('[Sheets Parse Error] Expected JSON response:', error);
-            return null;
+                if (!responseText.trim()) {
+                    return null;
+                }
+
+                try {
+                    return JSON.parse(responseText);
+                } catch (error) {
+                    console.error('[Sheets Parse Error] Expected JSON response:', error);
+                    return null;
+                }
+            } catch (error) {
+                if (i === maxRetries - 1) {
+                    console.error(`Failed to post to Google Sheets after ${maxRetries} attempts.`);
+                    throw error;
+                }
+
+                delay *= 2;
+            }
         }
     }
 
@@ -93,6 +107,23 @@ function createSheetsService({ env }) {
                 ...snapshot,
                 type: 'rider_state'
             });
+        },
+        async saveVerificationRequest(request) {
+            return post({
+                action: 'upsert',
+                ...request,
+                type: 'verification_request'
+            });
+        },
+        async resolveVerificationRequest(resolution) {
+            return post(
+                {
+                    action: 'resolve',
+                    ...resolution,
+                    type: 'verification_request'
+                },
+                { parseJson: true }
+            );
         },
         isConfigured() {
             return Boolean(env.googleSheetUrl);

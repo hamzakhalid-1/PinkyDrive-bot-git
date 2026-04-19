@@ -7,18 +7,21 @@ const { createRidersModule } = require('./modules/riders/ridersModule');
 const { createAiService } = require('./services/ai/createAiService');
 const { createSheetsService } = require('./services/sheets/sheetsService');
 const { createRiderStateRepository } = require('./services/state/riderStateRepository');
+const { createVerificationRequestRepository } = require('./services/verification/verificationRequestRepository');
 
 function createApp({ env }) {
     const client = createWhatsAppClient({ env });
     const aiService = createAiService({ env });
     const sheetsService = createSheetsService({ env });
     const riderStateRepository = createRiderStateRepository({ sheetsService });
+    const verificationRequestRepository = createVerificationRequestRepository({ sheetsService });
     const ridersModule = createRidersModule({
         adminNumbers: env.adminNumbers,
         aiService,
         client,
         riderStateRepository,
-        sheetsService
+        sheetsService,
+        verificationRequestRepository
     });
     const messageQueue = createMessageQueue({
         handler: ridersModule.handleIncomingMessage
